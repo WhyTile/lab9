@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Галерея зображень</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-top">
+                <h1>Галерея красивих зображень</h1>
+                <button id="themeToggle" class="theme-toggle" aria-label="Перемкнути тему">
+                    <span class="sun">☀️</span>
+                    <span class="moon">🌙</span>
+                </button>
+            </div>
+            <p>Завантажте та керуйте зображеннями з Picsum Photos</p>
+        </header>
+
+        <main>
+            <div class="gallery" id="gallery">
+            </div>
+
+            <div class="controls">
+                <button id="loadMoreBtn" class="btn">Завантажити ще 4 картинки</button>
+                <button id="clearBtn" class="btn btn-clear">Очистити галерею</button>
+                <button id="removeLastBtn" class="btn btn-remove">Видалити останню картинку</button>
+                <button id="reverseBtn" class="btn btn-reverse">Перевернути галерею</button>
+            </div>
+
+            <div class="status" id="status"></div>
+        </main>
+
+        <footer>
+            <p>Галерея створена з використанням <a href="https://picsum.photos/" target="_blank">Picsum Photos API</a></p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

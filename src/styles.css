@@ -1,0 +1,297 @@
+:root {
+    --bg-color: #f5f5f5;
+    --container-bg: white;
+    --text-color: #333;
+    --header-bg: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+    --header-text: white;
+    --footer-bg: #f9f9f9;
+    --footer-text: #666;
+    --btn-load-bg: #4CAF50;
+    --btn-clear-bg: #f44336;
+    --btn-remove-bg: #ff9800;
+    --btn-reverse-bg: #2196F3;
+    --btn-text: white;
+    --status-loading-bg: #e3f2fd;
+    --status-loading-text: #1565c0;
+    --status-error-bg: #ffebee;
+    --status-error-text: #c62828;
+    --status-success-bg: #e8f5e9;
+    --status-success-text: #2e7d32;
+    --gallery-item-bg: white;
+    --gallery-item-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    --gallery-item-hover-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+    --theme-toggle-bg: rgba(255, 255, 255, 0.2);
+}
+
+[data-theme="dark"] {
+    --bg-color: #1a1a1a;
+    --container-bg: #2d2d2d;
+    --text-color: #e0e0e0;
+    --header-bg: linear-gradient(135deg, #8B0000 0%, #450000 100%);
+    --header-text: #e0e0e0;
+    --footer-bg: #1a1a1a;
+    --footer-text: #b0b0b0;
+    --btn-load-bg: #388E3C;
+    --btn-clear-bg: #D32F2F;
+    --btn-remove-bg: #F57C00;
+    --btn-reverse-bg: #1976D2;
+    --btn-text: #e0e0e0;
+    --status-loading-bg: #0d47a1;
+    --status-loading-text: #e3f2fd;
+    --status-error-bg: #b71c1c;
+    --status-error-text: #ffebee;
+    --status-success-bg: #1B5E20;
+    --status-success-text: #e8f5e9;
+    --gallery-item-bg: #3d3d3d;
+    --gallery-item-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+    --gallery-item-hover-shadow: 0 10px 20px rgba(0, 0, 0, 0.7);
+    --theme-toggle-bg: rgba(0, 0, 0, 0.3);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: var(--text-color);
+    background-color: var(--bg-color);
+    padding: 20px;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background-color: var(--container-bg);
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    transition: background-color 0.3s, box-shadow 0.3s;
+}
+
+header {
+    padding: 30px 20px;
+    background: var(--header-bg);
+    color: var(--header-text);
+    transition: background 0.3s;
+}
+
+.header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+header h1 {
+    font-size: 2.5rem;
+}
+
+header p {
+    font-size: 1.1rem;
+    opacity: 0.9;
+}
+
+.theme-toggle {
+    background: var(--theme-toggle-bg);
+    border: none;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    font-size: 1.5rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+}
+
+.theme-toggle:hover {
+    transform: scale(1.1);
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.theme-toggle .moon {
+    display: none;
+}
+
+[data-theme="dark"] .theme-toggle .sun {
+    display: none;
+}
+
+[data-theme="dark"] .theme-toggle .moon {
+    display: block;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+    padding: 30px;
+    min-height: 300px;
+}
+
+.gallery-item {
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: var(--gallery-item-shadow);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    background-color: var(--gallery-item-bg);
+}
+
+.gallery-item:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--gallery-item-hover-shadow);
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+}
+
+.gallery-item-info {
+    padding: 15px;
+    background-color: var(--gallery-item-bg);
+}
+
+.gallery-item-info h3 {
+    font-size: 1.1rem;
+    margin-bottom: 5px;
+    color: var(--text-color);
+}
+
+.gallery-item-info p {
+    font-size: 0.9rem;
+    color: var(--text-color);
+    opacity: 0.8;
+}
+
+.controls {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 0 30px 30px;
+}
+
+.btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    color: var(--btn-text);
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+#loadMoreBtn {
+    background-color: var(--btn-load-bg);
+}
+
+#clearBtn {
+    background-color: var(--btn-clear-bg);
+}
+
+#removeLastBtn {
+    background-color: var(--btn-remove-bg);
+}
+
+#reverseBtn {
+    background-color: var(--btn-reverse-bg);
+}
+
+.status {
+    text-align: center;
+    padding: 10px;
+    margin: 0 30px 20px;
+    border-radius: 5px;
+    font-weight: 500;
+}
+
+.status.loading {
+    background-color: var(--status-loading-bg);
+    color: var(--status-loading-text);
+}
+
+.status.error {
+    background-color: var(--status-error-bg);
+    color: var(--status-error-text);
+}
+
+.status.success {
+    background-color: var(--status-success-bg);
+    color: var(--status-success-text);
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    background-color: var(--footer-bg);
+    border-top: 1px solid var(--container-bg);
+    color: var(--footer-text);
+}
+
+footer a {
+    color: var(--btn-reverse-bg);
+    text-decoration: none;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+
+.empty-gallery {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--text-color);
+}
+
+.empty-gallery p {
+    font-size: 1.2rem;
+}
+
+@media (max-width: 768px) {
+    .gallery {
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        padding: 20px;
+    }
+    
+    .controls {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .btn {
+        width: 100%;
+        max-width: 300px;
+    }
+    
+    header h1 {
+        font-size: 2rem;
+    }
+    
+    .header-top {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+}
